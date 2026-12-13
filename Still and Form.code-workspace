@@ -1,0 +1,24 @@
+{
+  "folders": [
+    { "name": "Still & Form", "path": "." }
+  ],
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Start Still & Form",
+        "type": "node",
+        "request": "launch",
+        "cwd": "${workspaceFolder:Still & Form}",
+        "program": "${workspaceFolder:Still & Form}/server.js",
+        "console": "internalConsole",
+        "outputCapture": "std",
+        "serverReadyAction": {
+          "pattern": "Still & Form is running at (http://\\S+)",
+          "uriFormat": "%s",
+          "action": "openExternally"
+        }
+      }
+    ]
+  }
+}

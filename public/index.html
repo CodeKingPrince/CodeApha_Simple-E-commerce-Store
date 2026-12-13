@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop groceries, clothing, home essentials, electronics, and more at Still &amp; Form.">
+  <title>Still &amp; Form | Online Store</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>Still <b>&amp;</b> Form</span></a>
+      <form class="market-search" role="search" action="/" method="get">
+        <label class="sr-only" for="site-search">Search products</label>
+        <input id="site-search" name="q" type="search" placeholder="Search products" maxlength="100" required>
+        <button type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><span>Search</span></button>
+      </form>
+      <div class="nav-actions">
+        <a href="/account" aria-label="Account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></svg><span class="account-label">Account</span></a>
+        <a class="orders-link" href="/account#order-history">Orders</a>
+        <a href="/cart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h3l2.5 11h11l2-7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart <span id="cart-count">0</span></a>
+      </div>
+    </div>
+    <div class="department-bar">
+      <div class="shell department-inner">
+        <nav aria-label="Shop by department">
+          <a class="all-departments" href="/#collection">All products</a>
+          <a class="refurbished-nav" href="/refurbished">Refurbished</a>
+        </nav>
+        <p>Free delivery on orders of ₹3,000 or more</p>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <p class="shell loading" role="status">Loading the store…</p>
+  </main>
+  <div id="notice" role="status" class="toast"></div>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>Still <b>&amp;</b> Form</span></a>
+      <p>Cash on delivery within India</p>
+      <nav aria-label="Footer navigation"><a href="/#collection">Shop</a><a href="/refurbished">Refurbished</a><a href="/account">My account</a><a href="/cart">Shopping cart</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
