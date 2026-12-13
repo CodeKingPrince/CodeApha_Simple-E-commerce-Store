@@ -1,10 +1,14 @@
 import { mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { products } from './catalog.js'
 
-const filename = process.env.STORE_DB || fileURLToPath(new URL('./data/store.sqlite', import.meta.url))
+const defaultFilename = process.env.VERCEL
+  ? join(tmpdir(), 'still-and-form-store.sqlite')
+  : fileURLToPath(new URL('./data/store.sqlite', import.meta.url))
+const filename = process.env.STORE_DB || defaultFilename
 if (filename !== ':memory:') mkdirSync(dirname(filename), { recursive: true })
 
 export const db = new DatabaseSync(filename)

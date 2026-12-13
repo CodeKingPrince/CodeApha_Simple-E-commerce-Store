@@ -1,6 +1,7 @@
 import express from 'express'
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { db, transaction } from './store.js'
 import { refurbished } from './refurbished.js'
@@ -162,13 +163,18 @@ app.use((error, _req, res, next) => {
   res.status(500).json({ error: 'Something went wrong. Please try again.' })
 })
 
-const port = Number(process.env.PORT || 3000)
-const host = process.env.HOST || '127.0.0.1'
-const server = app.listen(port, host, error => {
-  if (error) {
-    console.error(`Could not listen on ${host}:${port}: ${error.message}`)
-    process.exitCode = 1
-    return
-  }
-  console.log(`Still & Form is running at http://${host}:${server.address().port}`)
-})
+export default app
+
+const isDirectRun = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (!process.env.VERCEL && isDirectRun) {
+  const port = Number(process.env.PORT || 3000)
+  const host = process.env.HOST || '127.0.0.1'
+  const server = app.listen(port, host, error => {
+    if (error) {
+      console.error(`Could not listen on ${host}:${port}: ${error.message}`)
+      process.exitCode = 1
+      return
+    }
+    console.log(`Still & Form is running at http://${host}:${server.address().port}`)
+  })
+}

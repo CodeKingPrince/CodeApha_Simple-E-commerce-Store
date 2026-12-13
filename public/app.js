@@ -45,9 +45,18 @@ async function api(path, body) {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   }
   const response = await fetch('/api' + path, options)
-  const data = await response.json()
-  if (!response.ok) {
-    const error = new Error(data.error || 'Something went wrong. Please try again.')
+  const raw = await response.text()
+  let data = null
+  try {
+    data = raw ? JSON.parse(raw) : null
+  } catch {
+    data = null
+  }
+  if (!response.ok || data === null) {
+    const fallback = response.status === 404
+      ? 'API endpoint not found. Make sure the backend server is deployed.'
+      : 'Something went wrong. Please try again.'
+    const error = new Error(data?.error || fallback)
     error.status = response.status
     throw error
   }
