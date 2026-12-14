@@ -41,3 +41,9 @@ Express reads current product prices and stock from SQLite at checkout. Order cr
 Open **Refurbished → Post an item**. Visitors can add a title, category, condition, asking price in rupees, and a description, then upload one to three JPG, PNG, or WebP photos. Use ₹0 for a giveaway. The store saves the listing and its photos in SQLite and gives it a dedicated page.
 
 Use **Copy link** to share the page in a message or **Email listing** to open an email draft. Anyone who can reach the same store can open the listing. To share with someone on another device, open the store using a network address or hosted URL that both devices can reach before copying the link. The default `127.0.0.1` address is local to the computer running the store.
+
+
+## 
+Essential changes are:
+1-Loading state of the website.
+2-Changes in UX Design and CRM product listing.
