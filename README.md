@@ -47,3 +47,4 @@ Use **Copy link** to share the page in a message or **Email listing** to open an
 Essential changes are:
 1-Loading state of the website.
 2-Changes in UX Design and CRM product listing.
+3-UI Refinement also needed.
